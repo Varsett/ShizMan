@@ -4,7 +4,7 @@
 
 It handles multi-volume archives, prepares the game, installs it and keeps the whole process under control. For sending games from an Android phone, use the companion app **ShizPhone**.
 
-Current version: **1.4.1**.
+Current version: **1.4.2**.
 
 ## Features
 
