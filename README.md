@@ -18,7 +18,8 @@ Current version: **1.4.2**.
 - Add files and folders to the install queue directly from the file manager.
 - Receive games from a phone over Wi-Fi with the «Receive from phone» screen.
 - Keep the headset awake during a transfer and continue after a connection loss.
-- Work in Russian and English, with built-in help.
+- Stop receiving automatically after 30 minutes without transferred data, so the headset can sleep and save battery.
+- Work in Russian and English, with built-in help and a language setting.
 
 ## How it works
 
