@@ -1,0 +1,1021 @@
+{
+  "schema": 1,
+  "categories": [
+    {
+      "id": "vpn",
+      "title": "VPN и прокси"
+    },
+    {
+      "id": "media",
+      "title": "Медиа"
+    },
+    {
+      "id": "apps",
+      "title": "Прикладные"
+    },
+    {
+      "id": "adb",
+      "title": "Утилиты ADB"
+    }
+  ],
+  "lists": [
+    {
+      "id": "quest-apps",
+      "title": "Приложения для Quest",
+      "visibility": "public",
+      "source": "official",
+      "updatedAt": "2026-12-15",
+      "entries": [
+        {
+          "id": "vpn:ultrasurf",
+          "category": "vpn",
+          "name": "Ultrasurf",
+          "description": "",
+          "source_url": "https://www.dropbox.com/s/zsbsjok9vc3veyr/Ultrasurf.apk",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/s/zsbsjok9vc3veyr/Ultrasurf.apk",
+              "file_name": "Ultrasurf.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "vpn:windscribe",
+          "category": "vpn",
+          "name": "Windscribe",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/y3x08gnkb5alxmgtc0mqv/Windscribe.apk?rlkey=ej7snop6pasapsk1y1wojeiuf&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/y3x08gnkb5alxmgtc0mqv/Windscribe.apk?rlkey=ej7snop6pasapsk1y1wojeiuf&dl=1",
+              "file_name": "Windscribe.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "vpn:openvpn-connect",
+          "category": "vpn",
+          "name": "OpenVPN Connect",
+          "description": "",
+          "source_url": "https://www.dropbox.com/s/zu6e68iwn9bydaq/OpenVPNc.apk",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/s/zu6e68iwn9bydaq/OpenVPNc.apk",
+              "file_name": "OpenVPNc.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "vpn:outlinevpn",
+          "category": "vpn",
+          "name": "OutlineVPN",
+          "description": "",
+          "source_url": "https://s3.amazonaws.com/outline-releases/client/android/stable/Outline-Client.apk",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://s3.amazonaws.com/outline-releases/client/android/stable/Outline-Client.apk",
+              "file_name": "Outline-Client.apk",
+              "update": "latest"
+            }
+          ]
+        },
+        {
+          "id": "vpn:adguard-vpn",
+          "category": "vpn",
+          "name": "AdGuard VPN",
+          "description": "",
+          "source_url": "https://agrd.io/android_vpn_apk",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://agrd.io/android_vpn_apk",
+              "file_name": "AdguardVPN.apk",
+              "update": "latest"
+            }
+          ]
+        },
+        {
+          "id": "vpn:shadowsocks",
+          "category": "vpn",
+          "name": "Shadowsocks",
+          "description": "",
+          "source_url": "https://www.dropbox.com/s/jel793qjlwrptyq/Shadowsocks.apk",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/s/jel793qjlwrptyq/Shadowsocks.apk",
+              "file_name": "Shadowsocks.apk",
+              "update": "latest"
+            },
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://api.github.com/repos/shadowsocks/shadowsocks-android/releases/latest",
+              "file_name": "",
+              "update": "latest"
+            }
+          ]
+        },
+        {
+          "id": "vpn:psiphon-vpn",
+          "category": "vpn",
+          "name": "Psiphon VPN",
+          "description": "",
+          "source_url": "https://psiphon.ca/PsiphonAndroid.apk",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://psiphon.ca/PsiphonAndroid.apk",
+              "file_name": "PsiphonAndroid.apk",
+              "update": "latest"
+            }
+          ]
+        },
+        {
+          "id": "vpn:proton-vpn",
+          "category": "vpn",
+          "name": "Proton VPN",
+          "description": "",
+          "source_url": "https://api.github.com/repos/ProtonVPN/android-app/releases/latest",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "github_release",
+              "url": "https://api.github.com/repos/ProtonVPN/android-app/releases/latest",
+              "file_name": "ProtonVPN.apk",
+              "asset_match": "release.apk",
+              "update": "latest"
+            }
+          ]
+        },
+        {
+          "id": "vpn:free-vpn-planet",
+          "category": "vpn",
+          "name": "Free VPN Planet",
+          "description": "",
+          "source_url": "https://cdn.freevpnplanet.com/android/planetvpn.apk",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://cdn.freevpnplanet.com/android/planetvpn.apk",
+              "file_name": "planetvpn.apk",
+              "update": "latest"
+            }
+          ]
+        },
+        {
+          "id": "vpn:byebyedpi",
+          "category": "vpn",
+          "name": "ByeByeDPI",
+          "description": "",
+          "source_url": "https://api.github.com/repos/romanvht/ByeByeDPI/releases/latest",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "github_release",
+              "url": "https://api.github.com/repos/romanvht/ByeByeDPI/releases/latest",
+              "file_name": "ByeByeDPI.apk",
+              "asset_match": "universal",
+              "update": "latest"
+            }
+          ]
+        },
+        {
+          "id": "vpn:v2rayng-vpn",
+          "category": "vpn",
+          "name": "v2rayNG VPN",
+          "description": "",
+          "source_url": "https://api.github.com/repos/2dust/v2rayNG/releases/latest",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "github_release",
+              "url": "https://api.github.com/repos/2dust/v2rayNG/releases/latest",
+              "file_name": "v2rayNG.apk",
+              "asset_match": "arm64-v8a",
+              "update": "latest"
+            }
+          ]
+        },
+        {
+          "id": "vpn:v2raytun-vpn",
+          "category": "vpn",
+          "name": "v2rayTun VPN",
+          "description": "",
+          "source_url": "https://api.github.com/repos/DigneZzZ/v2raytun/releases/latest",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "github_release",
+              "url": "https://api.github.com/repos/DigneZzZ/v2raytun/releases/latest",
+              "file_name": "v2raytun.apk",
+              "asset_match": "universal",
+              "update": "latest"
+            }
+          ]
+        },
+        {
+          "id": "vpn:wireguard",
+          "category": "vpn",
+          "name": "Wireguard",
+          "description": "",
+          "source_url": "https://download.wireguard.com/android-client/com.wireguard.android.apk",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://download.wireguard.com/android-client/com.wireguard.android.apk",
+              "file_name": "com.wireguard.android.apk",
+              "update": "latest"
+            }
+          ]
+        },
+        {
+          "id": "vpn:kakadu-vpn",
+          "category": "vpn",
+          "name": "Kakadu VPN",
+          "description": "",
+          "source_url": "https://63693919-ba72-4a1a-b784-1d9da5c86017.selstorage.ru/kakadu.apk",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://63693919-ba72-4a1a-b784-1d9da5c86017.selstorage.ru/kakadu.apk",
+              "file_name": "kakaduvpnand.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "vpn:happ-proxy",
+          "category": "vpn",
+          "name": "Happ Proxy",
+          "description": "",
+          "source_url": "https://github.com/Happ-proxy/happ-android/releases/latest/download/Happ.apk",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://github.com/Happ-proxy/happ-android/releases/latest/download/Happ.apk",
+              "file_name": "Happ.apk",
+              "update": "latest"
+            }
+          ]
+        },
+        {
+          "id": "vpn:karing",
+          "category": "vpn",
+          "name": "Karing",
+          "description": "",
+          "source_url": "https://api.github.com/repos/KaringX/karing/releases/latest",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "github_release",
+              "url": "https://api.github.com/repos/KaringX/karing/releases/latest",
+              "file_name": "Karing.apk",
+              "asset_match": "arm64-v8a.apk",
+              "update": "latest"
+            }
+          ]
+        },
+        {
+          "id": "vpn:amnesia",
+          "category": "vpn",
+          "name": "Amnesia",
+          "description": "",
+          "source_url": "https://api.github.com/repos/amnezia-vpn/amnezia-client/releases/latest",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "github_release",
+              "url": "https://api.github.com/repos/amnezia-vpn/amnezia-client/releases/latest",
+              "file_name": "AmneziaVPN.apk",
+              "asset_match": "arm64-v8a.apk",
+              "update": "latest"
+            }
+          ]
+        },
+        {
+          "id": "vpn:x-vpn",
+          "category": "vpn",
+          "name": "X-vpn",
+          "description": "",
+          "source_url": "https://xvpn.io/ru/download/vpn-andorid?isAutoDownload=true&os=android",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://xvpn.io/ru/download/vpn-andorid?isAutoDownload=true&os=android",
+              "file_name": "x-vpn.apk",
+              "update": "latest"
+            }
+          ]
+        },
+        {
+          "id": "vpn:mullvad-vpn",
+          "category": "vpn",
+          "name": "Mullvad VPN",
+          "description": "",
+          "source_url": "https://mullvad.net/ru/download/app/apk/latest",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://mullvad.net/ru/download/app/apk/latest",
+              "file_name": "mullvad.apk",
+              "update": "latest"
+            }
+          ]
+        },
+        {
+          "id": "vpn:hidemyname-vpn",
+          "category": "vpn",
+          "name": "Hidemyname VPN",
+          "description": "",
+          "source_url": "https://hide.mn/files/software/hidemyname_2.1.272se5.apk",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://hide.mn/files/software/hidemyname_2.1.272se5.apk",
+              "file_name": "hidemyname_2.1.272se5.apk",
+              "update": "latest"
+            }
+          ]
+        },
+        {
+          "id": "vpn:vpnly",
+          "category": "vpn",
+          "name": "VPNLY",
+          "description": "",
+          "source_url": "https://s3.amazonaws.com/static.vpnly.com/android/vpnly.apk",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://s3.amazonaws.com/static.vpnly.com/android/vpnly.apk",
+              "file_name": "vpnly.apk",
+              "update": "latest"
+            }
+          ]
+        },
+        {
+          "id": "vpn:surfshark",
+          "category": "vpn",
+          "name": "SurfShark",
+          "description": "",
+          "source_url": "https://downloads.surfshark.com/android/Surfshark.apk",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://downloads.surfshark.com/android/Surfshark.apk",
+              "file_name": "Surfshark.apk",
+              "update": "latest"
+            }
+          ]
+        },
+        {
+          "id": "media:skybox-vr-video-player",
+          "category": "media",
+          "name": "Skybox VR Video Player",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/1p5wl6b5z1rxini2xwhhe/xyz.skybox.player.ovr.apk?rlkey=j64zehs9avz3r2dngzx1uv8lp&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/1p5wl6b5z1rxini2xwhhe/xyz.skybox.player.ovr.apk?rlkey=j64zehs9avz3r2dngzx1uv8lp&dl=1",
+              "file_name": "xyz.skybox.player.ovr.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "media:moon-vr-video-player",
+          "category": "media",
+          "name": "Moon VR Video Player",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/uqqxwcfhwvc0p3uqvu7xa/com.mrf.rockvr.moonplayer.apk?rlkey=nqy3skdaccxxclfcs2frmjfcr&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/uqqxwcfhwvc0p3uqvu7xa/com.mrf.rockvr.moonplayer.apk?rlkey=nqy3skdaccxxclfcs2frmjfcr&dl=1",
+              "file_name": "com.mrf.rockvr.moonplayer.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "media:4xvr-video-player",
+          "category": "media",
+          "name": "4XVR Video Player",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/wclezmxslh68d3dvggq6s/cn.vr4p.oculus4xvrplayerov.apk?rlkey=d7675l1h3acfqjvadz7boqzbu&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/wclezmxslh68d3dvggq6s/cn.vr4p.oculus4xvrplayerov.apk?rlkey=d7675l1h3acfqjvadz7boqzbu&dl=1",
+              "file_name": "cn.vr4p.oculus4xvrplayerov.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "media:pigasus-vr-video-player",
+          "category": "media",
+          "name": "Pigasus VR Video Player",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/hmhlrtuwlvls8ohqzotgt/com.hanginghatstudios.pigasus.apk?rlkey=v510fowbssjglb2uwb8pbg41r&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/hmhlrtuwlvls8ohqzotgt/com.hanginghatstudios.pigasus.apk?rlkey=v510fowbssjglb2uwb8pbg41r&dl=1",
+              "file_name": "com.hanginghatstudios.pigasus.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "media:heresphere-vr-video-player",
+          "category": "media",
+          "name": "HereSphere VR Video Player",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/3h1krnmomtpbry0vdkdly/com.heresphere.vrvideoplayer.apk?rlkey=h8yskp4cst7cwf9tw3si1tzv6&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/3h1krnmomtpbry0vdkdly/com.heresphere.vrvideoplayer.apk?rlkey=h8yskp4cst7cwf9tw3si1tzv6&dl=1",
+              "file_name": "com.heresphere.vrvideoplayer.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "media:vlc-media-player",
+          "category": "media",
+          "name": "VLC Media Player",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/27s1l3ufinvo7nwle42gl/VLC_v.3.5.4.apk?rlkey=z3o7t78pwa2osevjkqx31ixdp&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/27s1l3ufinvo7nwle42gl/VLC_v.3.5.4.apk?rlkey=z3o7t78pwa2osevjkqx31ixdp&dl=1",
+              "file_name": "VLC_v.3.5.4.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "media:torserve",
+          "category": "media",
+          "name": "TorServe",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/hjuggqqh1tkqoave1m4au/TorrServe_MatriX.127.Client-release.apk?rlkey=4wydeq9fdkhbencmwz9sjqzl1&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/hjuggqqh1tkqoave1m4au/TorrServe_MatriX.127.Client-release.apk?rlkey=4wydeq9fdkhbencmwz9sjqzl1&dl=1",
+              "file_name": "TorrServe_MatriX.127.Client-release.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "media:filmix-uhd-онлайн-кинотеатр",
+          "category": "media",
+          "name": "Filmix UHD (Онлайн кинотеатр)",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/z81uwhmszn8gwyyoirqzn/Filmix-UHD.apk?rlkey=wa157oc0evsa0wz3ewpvf5mt5&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/z81uwhmszn8gwyyoirqzn/Filmix-UHD.apk?rlkey=wa157oc0evsa0wz3ewpvf5mt5&dl=1",
+              "file_name": "Filmix-UHD.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "media:cinema-hd-онлайн-кинотеатр",
+          "category": "media",
+          "name": "Cinema HD (Онлайн кинотеатр)",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/xh79tc13c1440q3qrp8w3/Kino_HD_grey-3.1.1.apk?rlkey=4sz3qc8lkaqufudeep7bzucxb&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/xh79tc13c1440q3qrp8w3/Kino_HD_grey-3.1.1.apk?rlkey=4sz3qc8lkaqufudeep7bzucxb&dl=1",
+              "file_name": "Kino_HD_grey-3.1.1.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "media:cast-receiver-high-подходит-для-большинства-устройств",
+          "category": "media",
+          "name": "Cast Receiver High (подходит для большинства устройств)",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/y4uq3apt3bye8cxpp4p9j/CastReceiver-v1.6.10Premium-arm64-v8a.apk?rlkey=xn8dlcxaecx4rcc2mcaky2owy&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/y4uq3apt3bye8cxpp4p9j/CastReceiver-v1.6.10Premium-arm64-v8a.apk?rlkey=xn8dlcxaecx4rcc2mcaky2owy&dl=1",
+              "file_name": "CastReceiver-v1.6.10Premium-arm64-v8a.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "media:cast-receiver-low-устройства-нижнего-ценового-сегмента-dns-yandex-smart-tv",
+          "category": "media",
+          "name": "Cast Receiver Low (устройства нижнего ценового сегмента - DNS, Yandex, Smart TV)",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/b35vzrr8tk7x3756c11ws/CastReceiver-v1.6.10Premium-armeabi-v7a.apk?rlkey=5rrjqyfnjm8drvcrurh1cuamz&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/b35vzrr8tk7x3756c11ws/CastReceiver-v1.6.10Premium-armeabi-v7a.apk?rlkey=5rrjqyfnjm8drvcrurh1cuamz&dl=1",
+              "file_name": "CastReceiver-v1.6.10Premium-armeabi-v7a.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "apps:vrcomm-mobile-client",
+          "category": "apps",
+          "name": "VRComm mobile client",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/amadcbc0lanfnf0uwsk7f/vrcomm.apk?rlkey=r5ir8zpjcusnocrxbh79f7chu&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/amadcbc0lanfnf0uwsk7f/vrcomm.apk?rlkey=r5ir8zpjcusnocrxbh79f7chu&dl=1",
+              "file_name": "vrcomm.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "apps:lightninglauncher",
+          "category": "apps",
+          "name": "LightningLauncher",
+          "description": "",
+          "source_url": "https://api.github.com/repos/threethan/LightningLauncher/releases/latest",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "github_release",
+              "url": "https://api.github.com/repos/threethan/LightningLauncher/releases/latest",
+              "file_name": "LightningLauncher.apk",
+              "asset_match": "Lightning",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "apps:lightninglauncher-from-meta-store",
+          "category": "apps",
+          "name": "LightningLauncher (from Meta Store)",
+          "description": "",
+          "source_url": "https://www.meta.com/experiences/lightning-launcher/8715195505254856",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "store",
+              "url": "https://www.meta.com/experiences/lightning-launcher/8715195505254856",
+              "file_name": "",
+              "label": "Открыть страницу"
+            }
+          ]
+        },
+        {
+          "id": "apps:file-manager",
+          "category": "apps",
+          "name": "File Manager+",
+          "description": "",
+          "source_url": "https://www.dropbox.com/s/atq6zl34cyx5p50/fmplus.apk",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/s/atq6zl34cyx5p50/fmplus.apk",
+              "file_name": "fmplus.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "apps:xr-file-manager-with-data-folder-access",
+          "category": "apps",
+          "name": "XR File Manager (with Data folder access)",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/pl9txs9q6qrsb6t1ohzfu/com.marc.files.apk?rlkey=ja9ub7hin38twntqkc37owfvg&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/pl9txs9q6qrsb6t1ohzfu/com.marc.files.apk?rlkey=ja9ub7hin38twntqkc37owfvg&dl=1",
+              "file_name": "com.marc.files.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "apps:shizuku",
+          "category": "apps",
+          "name": "Shizuku",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/am3yfl637r6nikple07ly/shizuku-v13.5.4.r1049.0e53409-release.apk?rlkey=42a2fue6q1pyn3pae9azetbny&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/am3yfl637r6nikple07ly/shizuku-v13.5.4.r1049.0e53409-release.apk?rlkey=42a2fue6q1pyn3pae9azetbny&dl=1",
+              "file_name": "Shizuku.apk",
+              "update": "pinned"
+            },
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://api.github.com/repos/RikkaApps/Shizuku/releases/latest",
+              "file_name": "",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "apps:telegram",
+          "category": "apps",
+          "name": "Telegram",
+          "description": "",
+          "source_url": "https://telegram.org/dl/android/apk",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://telegram.org/dl/android/apk",
+              "file_name": "Telegram.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "apps:mt-manager",
+          "category": "apps",
+          "name": "MT Manager",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/ncarzreuwrn6o9y5mtqm4/MT-Manager_2.26.7.apk?rlkey=6ykglwguurvyav1i9pwzspv3t&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/ncarzreuwrn6o9y5mtqm4/MT-Manager_2.26.7.apk?rlkey=6ykglwguurvyav1i9pwzspv3t&dl=1",
+              "file_name": "MTmanager.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "apps:rcx",
+          "category": "apps",
+          "name": "RCX",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/tdot38l2jo0t5ivrejkk2/rcx-v1.12.2-arm64-v8a-release.apk?rlkey=uk2brp08rg42obtb2r09nocja&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/tdot38l2jo0t5ivrejkk2/rcx-v1.12.2-arm64-v8a-release.apk?rlkey=uk2brp08rg42obtb2r09nocja&dl=1",
+              "file_name": "rcx-v1.12.2-arm64-v8a-release.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "apps:totalcommander",
+          "category": "apps",
+          "name": "TotalCommander",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/lf4rdasnp9m1un9x78823/tcandroid341d-universal.apk?rlkey=mxgfqoasl5sov1lggi5fad83q&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/lf4rdasnp9m1un9x78823/tcandroid341d-universal.apk?rlkey=mxgfqoasl5sov1lggi5fad83q&dl=1",
+              "file_name": "tcandroid341d-universal.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "apps:ovr-metrics-tool",
+          "category": "apps",
+          "name": "OVR Metrics Tool",
+          "description": "",
+          "source_url": "https://securecdn.oculus.com/binaries/download/?id=9536587913048629",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://securecdn.oculus.com/binaries/download/?id=9536587913048629",
+              "file_name": "OVRMetricsTool_v1.6.5.apk",
+              "update": "pinned"
+            },
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/3o3ne0nh9bdiob5vpxhd0/OVRMetricsTool_v1.6.5.apk?rlkey=aqxrvwfx4qb66tnsuz6hnzqpf&dl=1",
+              "file_name": "",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "apps:internet-speed-meter",
+          "category": "apps",
+          "name": "Internet Speed Meter",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/digww6psdpwjhlhen8wqf/InternetSpeedMeter-v1.5.9-pro.apk?rlkey=56lp8ij9x0raokoqpwqjqwgz1&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/digww6psdpwjhlhen8wqf/InternetSpeedMeter-v1.5.9-pro.apk?rlkey=56lp8ij9x0raokoqpwqjqwgz1&dl=1",
+              "file_name": "InternetSpeedMeter+v1.5.9-pro.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "apps:notivisor",
+          "category": "apps",
+          "name": "Notivisor",
+          "description": "",
+          "source_url": "https://api.github.com/repos/vasmarfas/Notivisor/releases/latest",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "github_release",
+              "url": "https://api.github.com/repos/vasmarfas/Notivisor/releases/latest",
+              "file_name": "Notivisor.apk",
+              "asset_match": "release",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "apps:passthrough-cam-tool",
+          "category": "apps",
+          "name": "Passthrough cam tool",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/0ccpmjiy49dya85ex32s1/Passthrough.apk?rlkey=o9g7mxnki703x67w3jq2gzvnf&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/0ccpmjiy49dya85ex32s1/Passthrough.apk?rlkey=o9g7mxnki703x67w3jq2gzvnf&dl=1",
+              "file_name": "Passthrough.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "apps:app-cloner",
+          "category": "apps",
+          "name": "App Cloner",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/beg8zfmonlwa2dhrt1j69/AppCloner_v.2.17.14.apk?rlkey=qym706wduzh6al7jyg7tmcqrj&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/beg8zfmonlwa2dhrt1j69/AppCloner_v.2.17.14.apk?rlkey=qym706wduzh6al7jyg7tmcqrj&dl=1",
+              "file_name": "AppCloner_v.2.17.14.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "apps:apk-tool-m",
+          "category": "apps",
+          "name": "Apk Tool M",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/kki8jgeg1ue4h1zdej0u4/Apktool_M_v2.4.0.apk?rlkey=ox6rgx6tk8mq5ohnwnhnfn6wq&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/kki8jgeg1ue4h1zdej0u4/Apktool_M_v2.4.0.apk?rlkey=ox6rgx6tk8mq5ohnwnhnfn6wq&dl=1",
+              "file_name": "Apktool_M_v2.4.0.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "apps:mpatcher",
+          "category": "apps",
+          "name": "MPatcher",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/707y1qidoxfhr534jx9cl/MPatcher_v5.1.apk?rlkey=5i0a8nc5b8euvie86dc98w5ca&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/707y1qidoxfhr534jx9cl/MPatcher_v5.1.apk?rlkey=5i0a8nc5b8euvie86dc98w5ca&dl=1",
+              "file_name": "MPatcher_v5.1.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "apps:private-quest-only-for-smartphones",
+          "category": "apps",
+          "name": "Private Quest (only for smartphones!)",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/mx6tunr8776gjoxkcxbqx/private_quest_1_1.apk?rlkey=kgxa45smrd5xsp09u6b8egcnv&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/mx6tunr8776gjoxkcxbqx/private_quest_1_1.apk?rlkey=kgxa45smrd5xsp09u6b8egcnv&dl=1",
+              "file_name": "private_quest_1_1.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "apps:steam-link",
+          "category": "apps",
+          "name": "Steam Link",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/dyyb69ijfpfo71u1l2u9k/com.valvesoftware.steamlinkvr.apk?rlkey=p3ywcdmnf4isyzbirmdjhbf00&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/dyyb69ijfpfo71u1l2u9k/com.valvesoftware.steamlinkvr.apk?rlkey=p3ywcdmnf4isyzbirmdjhbf00&dl=1",
+              "file_name": "com.valvesoftware.steamlinkvr.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "apps:auto-start-apps-manager",
+          "category": "apps",
+          "name": "Auto Start Apps Manager",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/g1vqrsm1ecgyyqdxr7jsx/AutoStartAppManager.apk?rlkey=lsk7zavdnu65hcsu7uzbajlwe&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/g1vqrsm1ecgyyqdxr7jsx/AutoStartAppManager.apk?rlkey=lsk7zavdnu65hcsu7uzbajlwe&dl=1",
+              "file_name": "AutoStartAppManager.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "apps:xr-native-file-manager-with-data-folder-access",
+          "category": "apps",
+          "name": "XR Native File Manager (with Data folder access)",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/3djms9wwxjfookcxyl83e/com.anagan.xrnativeandroidfilemanager.apk?rlkey=vybqkyugkx9x36hrx15bt4pwf&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/3djms9wwxjfookcxyl83e/com.anagan.xrnativeandroidfilemanager.apk?rlkey=vybqkyugkx9x36hrx15bt4pwf&dl=1",
+              "file_name": "com.anagan.xrnativeandroidfilemanager.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "adb:bugjaeger-premium",
+          "category": "adb",
+          "name": "Bugjaeger Premium",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/s098v5stzlktj91gkkpsp/Bugjaeger-Premium-v5.0-full.apk?rlkey=qp99kc6q6nm7j89r53gh5f8q0&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/s098v5stzlktj91gkkpsp/Bugjaeger-Premium-v5.0-full.apk?rlkey=qp99kc6q6nm7j89r53gh5f8q0&dl=1",
+              "file_name": "Bugjaeger-Premium-v5.0-full.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "adb:termux",
+          "category": "adb",
+          "name": "Termux",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/hsd3yiq0nuj86wxuih5mf/termux-app_v0.118.0.apk?rlkey=20ofy3qyiv3kzlkx3zeltj55d&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/hsd3yiq0nuj86wxuih5mf/termux-app_v0.118.0.apk?rlkey=20ofy3qyiv3kzlkx3zeltj55d&dl=1",
+              "file_name": "termux-app_v0.118.0.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "adb:oculus-wireless-adb",
+          "category": "adb",
+          "name": "Oculus Wireless ADB",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/ae2uawx5dysf5bodvje1f/tdg.oculuswirelessadb-1.3.apk?rlkey=yz2uuypzk3agp068a5on6pdek&st=ngpbfunp&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/ae2uawx5dysf5bodvje1f/tdg.oculuswirelessadb-1.3.apk?rlkey=yz2uuypzk3agp068a5on6pdek&st=ngpbfunp&dl=1",
+              "file_name": "tdg.oculuswirelessadb-1.3.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "adb:sh-script-runner",
+          "category": "adb",
+          "name": "SH Script Runner",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/qfto9bm36pwfnqvnv0h63/SHScriptRunner_1.10.apk?rlkey=falgqxtj7m30eiao2cgzq9b5r&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/qfto9bm36pwfnqvnv0h63/SHScriptRunner_1.10.apk?rlkey=falgqxtj7m30eiao2cgzq9b5r&dl=1",
+              "file_name": "SHScriptRunner_1.10.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "adb:adb-gui-tool",
+          "category": "adb",
+          "name": "ADB GUI Tool",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/n19q1ua5i9v8sxtghb1fq/ADB_vV3.3.154.apk?rlkey=naa6lwrulz9betslygqkgdic1&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/n19q1ua5i9v8sxtghb1fq/ADB_vV3.3.154.apk?rlkey=naa6lwrulz9betslygqkgdic1&dl=1",
+              "file_name": "ADB_vV3.3.154.apk",
+              "update": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "adb:script-manager",
+          "category": "adb",
+          "name": "Script Manager",
+          "description": "",
+          "source_url": "https://www.dropbox.com/scl/fi/2w1sy48v9tti4i3mdstqf/ScriptManager_50.apk?rlkey=aejdquia8mxih0llaj8e3n04p&dl=1",
+          "variants": [
+            {
+              "platform": "android",
+              "kind": "direct",
+              "url": "https://www.dropbox.com/scl/fi/2w1sy48v9tti4i3mdstqf/ScriptManager_50.apk?rlkey=aejdquia8mxih0llaj8e3n04p&dl=1",
+              "file_name": "ScriptManager_50.apk",
+              "update": "pinned"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
