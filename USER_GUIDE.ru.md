@@ -4,6 +4,12 @@
 
 Это руководство описывает все экраны, кнопки и настройки ShizMan простым языком. Оно рассчитано на пользователей, а не на разработчиков.
 
+**Видео по мастеру подключения:**
+
+- [Мастер подключения — автоматическая настройка со спецвозможностями](https://cdn.jsdelivr.net/gh/Varsett/pictures@87421e3b989b08b30698e4edf7ca373ab409fa79/ShizMan/RU/video_06_master_auto_accessibility_on.mp4)
+- [Мастер подключения — ограниченные спецвозможности и «Разрешить доступ к настройкам»](https://cdn.jsdelivr.net/gh/Varsett/pictures@87421e3b989b08b30698e4edf7ca373ab409fa79/ShizMan/RU/video_07_master_accessibility_restricted.mp4)
+- [Мастер подключения — ручное сопряжение без спецвозможностей](https://cdn.jsdelivr.net/gh/Varsett/pictures@87421e3b989b08b30698e4edf7ca373ab409fa79/ShizMan/RU/video_08_master_manual_no_accessibility.mp4)
+
 ---
 
 #### 1. Что умеет ShizMan
