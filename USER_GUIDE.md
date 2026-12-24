@@ -1,6 +1,6 @@
 ### ShizMan — Full User Guide
 
-Version **1.5.1**
+![ShizMan main screen](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/01_main_connected.png)
 
 This guide describes every ShizMan screen, button and setting in plain language. It is intended for users, not developers.
 
@@ -12,14 +12,17 @@ ShizMan installs games on a Meta Quest or Android headset without a computer.
 
 It can:
 
-- install games from multi-volume archives, APK files, split APKs and game folders;
+- install games from multi-volume archives, APK files, split APKs and game folders, including SMB network folders and USB drives;
 - check archives before installation;
 - install one game or a queue of several games;
 - receive games from an Android phone over Wi-Fi;
 - download game archives from Telegram channels with the built-in ShizGram panel;
-- manage files with a two-pane file manager;
+- manage files with a two-pane file manager, including SMB;
 - show installed games and launch them;
-- keep a detailed log of what happened.
+- create, restore and store game-data backups, including full encrypted backups;
+- manage Android app lists with the built-in app catalog;
+- monitor memory, storage and battery, inspect storage and clean up space;
+- trace app launches and keep detailed logs.
 
 ShizMan works in Russian and English.
 
@@ -49,7 +52,7 @@ It is a good idea to update the headset software before the first setup. System 
    - “Headset” becomes green after connection;
    - “File” becomes green when an archive, APK or folder is selected;
    - after setup and connection, the “Ready” strip appears.
-3. **Open “Setup”** if the headset has never been paired. Use “Automatic” → “Auto-pair”. Follow the on-screen prompts. If something does not work, use the detailed scenarios in section 15.
+3. **Open “Setup”** if the headset has never been paired. The easiest path is the **Connection wizard** in the “Where to start” card: it guides you from developer mode to a working connection, enables the screen-code service itself when possible and turns off the ADB authorization timeout. You can also choose “Automatic” → “Auto-pair” and follow the on-screen prompts. If something does not work, use the detailed scenarios in section 15.
 4. **Wait for “Connected”.** When the headset is connected, the “Headset” indicator turns green and the status in the header shows “Connected”.
 5. **Choose how to get the game:**
    - **from a file:** “Install games” → “Choose file”, then add more files if needed;
@@ -91,16 +94,19 @@ The header is always visible at the top.
 
 On the left:
 
-- **ShizMan** and the version number;
-- the subtitle “Installing games from multi-volume archives”.
+- **ShizMan**, the version number, the current-time chip (updates automatically) and “© Varset”;
+- under the slogan in italics — a random phrase from the slogans list, chosen at launch;
+- tap the time chip to open the full date, weekday, time, week and day of year and days until New Year, plus the timer and alarm.
 
 On the right:
 
 | Button | Purpose |
 |---|---|
 | **File manager** | Opens the two-pane file manager. |
+| **Catalog** | Opens the Android app catalog. |
+| **Backups** | Opens game-data backups and restore. |
 | **Installed games** | Opens the list of installed games. |
-| **Receive from phone** | Opens phone pairing and transfer. |
+| **ShizPhone Server** | Opens phone pairing and transfer. |
 | **ShizGram** | Opens the Telegram download panel. The icon pulses while ShizGram is downloading. |
 | **?** | Opens help. |
 | **Gear** | Opens ShizMan settings. |
@@ -140,6 +146,8 @@ Open “Setup” if the headset has not been paired yet.
 
 ##### 4.1 Automatic
 
+![Automatic setup](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/02_main_setup_auto.png)
+
 - **Auto-pair** — ShizMan opens the pairing code window, reads the code and connects.
 - **Screen code** — allows ShizMan to read the six-digit code from the screen.
 - **Notification code** — reads the code from a notification when available.
@@ -147,6 +155,8 @@ Open “Setup” if the headset has not been paired yet.
 - **Pair again** — repeats the procedure.
 
 ##### 4.2 Manual
+
+![Manual pairing](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/03_main_setup_manual.png)
 
 - **Find pairing port** — searches for the port.
 - **Pair with code** — connects with the port and the six-digit code.
@@ -169,6 +179,10 @@ Use these buttons if the automatic wizard cannot complete setup.
 
 #### 5. Connection
 
+![Connection](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/04_main_connection.png)
+
+![Connection details](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/05_main_connection_details.png)
+
 - **Connect to headset** — finds the headset and connects.
 - **Check connection** — verifies the current connection.
 - **Find port** — searches for the connection port.
@@ -185,10 +199,15 @@ The “Connected / Not connected” status is shown in the header.
 
 Open **Install games**.
 
+![File picker](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/06_file_picker.png)
+
 - **Choose file** — choose an archive, APK, split APK or game folder.
 - Supported archive names include `.zip`, `.7z`, `.rar`, `.zip.001`, `.7z.001`, `.part1.rar`, `.apks`, `.xapk` and `.apkm`.
 - After the first file the button becomes **Add more**. Add other games to the queue.
 - Remove all files to return to “Choose file”.
+- At the bottom of the picker there are two rows of buttons: **USB** (active only when a USB drive is connected), **Network** and **Go to Download**; below — **Cancel** and **Choose folder**.
+- **Network** opens the list of saved SMB connections; “New connection” creates a profile (name, address, user, password, domain, “Save password” / “Save connection”). The chosen file or folder is downloaded to `smb-import` and added to the queue. For a multi-volume archive ShizMan offers to download all volumes. If an APK is chosen and a same-named folder with OBB is next to it, it is downloaded together with the APK without questions. A file is queued only after the download completes; cancelling removes partial files. APKs from `smb-import` and `usb-import` are installed in streaming mode via `pm install-write`, without copying to `/data/local/tmp`.
+- **USB** opens the mounted USB drive or the NTFS browser (read-only) and is inactive when no drive is connected.
 
 ##### 6.2 Archive checks
 
@@ -215,6 +234,7 @@ Settings can hide sizes and archive details, leaving only game names.
 - After a successful installation the queue is cleared.
 - If installation fails, the queue stays for another attempt.
 - **Automatically confirm game reinstall** in settings skips the reinstall question; game data is kept.
+- After installation only the unpacked working copy is deleted; the downloaded archive itself stays in `Download/ShizMan`. Enable **Delete source archive after installation** in settings → Installation (off by default) to remove that game's downloaded volumes after a successful install, or delete old archives manually in ShizManager.
 
 ##### 6.5 Progress and log
 
@@ -223,6 +243,7 @@ Settings can hide sizes and archive details, leaving only game names.
 - **Open log** shows the full text.
 - **Clear** clears the log.
 - **Save** writes the log to Download.
+- **Save full real-time log** in settings → Log (off by default) immediately writes a detailed `ShizmanRT-….txt` log to Download — useful if the app crashes.
 
 ---
 
@@ -230,13 +251,68 @@ Settings can hide sizes and archive details, leaving only game names.
 
 Open the gamepad button in the header.
 
-- The screen lists installed games.
-- Use the toggle in the top-right corner to switch between **grid** and **list**.
+![Installed games](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/35_installed_games.png)
+
+- The screen shows installed games and apps: the **Games** (VR) and **Apps** (2D) tabs.
+- VR apps are detected by VR/INFO launch categories, the `android.hardware.vr.headtracking` feature and Oculus/Samsung metadata; system packages and service packages `com.oculus.*`, `com.meta.*`, `com.facebook.*` are not shown in these tabs.
+
+![Installed apps](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/36_installed_apps.png)
+
+- Use the toggle in the top-right corner to switch between **tiles** and **list**.
 - **Search** filters games by name or package.
-- **Launch** opens the selected game.
+- Tap a tile (icon) to launch a game; the **Launch** button does the same.
+- **Game protection** — the ☕ button on a tile and in a list row marks a game as protected. The **“Protected games (N)”** list and all three switches — **“Keep marked games awake”**, **“Memory guard”** and **“Global cached-process limit”** — are in **Settings → “Game protection”**. While a marked game is on screen, the enabled modes work: waking the headset via ADB, watching free RAM and temporarily lowering the cached-process limit. Keeping a headset awake uses more battery, so use it on a charger when possible.
 - **Back** returns to ShizMan.
 
 If ShizMan opens this screen after an installation, the newly installed game is highlighted.
+
+##### 7.1 Game backups
+
+Open the backup screen with the database button in the header (to the left of the folder) or the **Backup** button on a game card.
+
+![Game backups](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/33_backups.png)
+
+- Each backup includes game data: private `data/data` and `Android/data`. For debuggable games private data is read through `run-as` without the system dialog; other games use `bu`.
+- Backups are grouped by game: the card shows the latest backup, older ones expand under a spoiler; on the right are extract, restore and delete buttons.
+- **APK** and **OBB** are added optionally with checkboxes. OBB is never taken from `adb backup`.
+- Backups are stored in `Download/ShizManBackups/<package>/<date>/` with a `backup.json` description. Another folder can be chosen with the **Backup folder** button; the same folder is used for restore.
+- **Save backups** copies the backup folder to a USB drive, a Windows SMB folder or shows the path and a command for copying to a PC. For USB a folder browser opens (you can create a new folder). For SMB choose a connection, then a folder on the share — you can navigate folders, create a new one with “New folder” and press “Save here”; at the share root backups go to `ShizManBackups`, in a chosen folder directly into it. SMB connections are configured in **Settings → SMB connections** and are available to all modules.
+- **Export settings / Import settings** are in **Settings → Backups** (file `Download/ShizMan-settings.json`). This is a partial export: ShizMan and ShizGram settings and SMB connections, with SMB passwords in a separate encrypted block (PBKDF2-HMAC-SHA256, 600,000 iterations, AES-256-GCM); without a password only open fields are exported. Telegram, catalog lists, GitHub sync settings and source passwords are not included — use **Full backup** for those (see 7.2).
+- Games without data are detected and skipped — empty backups are not created.
+- Backups of games that are not installed are marked yellow and cannot be restored until the game is installed.
+- ShizMan asks for confirmation before creating and before restoring. When restoring you can first save the current data.
+- **Latest only** leaves one latest backup per game. **Back up all games** processes only games with data.
+- The number of backups to keep per game is set in **Settings → Backups**; **Keep all** never deletes older backups.
+- **Extract data** unpacks `data.ab` into the `extracted` folder for viewing.
+
+Correct restore order:
+
+1. Launch the game and save.
+2. Close the game.
+3. Restore the backup.
+4. Launch the game again.
+
+Otherwise the game may not see the restored saves. During backup and restore Android shows a system confirmation window: ShizMan confirms it itself if the accessibility service is enabled, otherwise confirm it manually.
+
+##### 7.2 Full encrypted backup
+
+![Full backup dialog](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/16_full_backup_dialog.png)
+
+**Settings → Backups → Full backup** creates one encrypted file with all ShizMan data; **Restore full backup** restores it, including after a factory reset or on a new headset.
+
+- **File**: `Download/ShizManBackups/ShizMan-full-YYYYMMDD-HHMMSS.shizbackup`. The creation window explains the contents and asks for the password twice; an empty password is not accepted, and the fields must match.
+- **Contents**: ShizMan and ShizGram settings, links and favorites, the Telegram account (TDLib session files and your API keys), catalog lists and sources with `catalog.json`, GitHub sync settings, passwords of encrypted catalog lists, SMB profiles, SMB passwords and the SMB pane cache.
+- **Encryption**: the whole intermediate archive is encrypted with PBKDF2-HMAC-SHA256 (600,000 iterations, random salt) and AES-256-GCM. The password is required, is never stored in the app and cannot be recovered; keep it separately.
+- **Restore**: copy the `*.shizbackup` file to `Download/ShizManBackups`, open **Settings → Backups → Restore full backup**, choose the file and press **Next**, then enter the password. On a wrong password or a damaged file ShizMan shows an error and offers to try again. After decryption it shows the backup version, device, date and contents; press **Restore** to replace the current settings, catalog, secrets and Telegram session. After completion press **Reload** to recreate the window with the restored settings.
+
+![Restore full backup dialog](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/17_restore_backup_dialog.png)
+
+- **Telegram**: TDLib session files are stopped during copying and restarted after backup or restore. API keys and TDLib files are restored together. Android Keystore secrets are decrypted only inside the encrypted archive and re-encrypted with the new device's Keystore during restore.
+- **Partial export**: **Export settings / Import settings** is a separate smaller file for settings and SMB connections only; it has no Telegram, catalog lists, GitHub sync settings or source passwords. **Full backup** always includes everything.
+
+![Export settings dialog](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/18_export_settings_dialog.png)
+
+- **Factory reset**: before resetting, create a full backup and copy the `*.shizbackup` file off the headset (to a PC, cloud or USB drive). After reset install ShizMan, grant file access, return the file to `Download/ShizManBackups` and choose **Restore full backup**.
 
 ---
 
@@ -245,6 +321,8 @@ If ShizMan opens this screen after an installation, the newly installed game is 
 Open the folder button in the header.
 
 The file manager has two independent panes.
+
+![File manager](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/34_file_manager.png)
 
 ##### 8.1 Toolbar
 
@@ -255,6 +333,7 @@ The file manager has two independent panes.
 | **Home** | Opens `/sdcard`. |
 | **Select all** | Selects all files in the pane; press again to clear. |
 | **Paste** | Pastes copied or cut files into the current folder. |
+| **SMB** | Opens a Windows folder: view and download files or whole folders into the current pane. |
 | **Back** | Goes to the parent folder. |
 | **Menu** | Folder actions and settings. |
 
@@ -291,11 +370,15 @@ In ShizMan settings:
 - **File palette** — presets and per-type colours.
 - **Export settings / Import settings** — save or restore settings.
 
+![File palette](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/29_file_palette_dialog.png)
+
 ---
 
 #### 9. ShizGram
 
 ShizGram is the built-in Telegram download panel. It downloads archives and sends them to ShizMan for installation.
+
+![ShizGram](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/38_shizgram.png)
 
 ##### 9.1 Opening and signing in
 
@@ -341,6 +424,7 @@ Each archive card has:
 - a checkbox that selects the whole archive;
 - the archive name — tap to expand or collapse its parts;
 - cover, size, part count, date and category;
+- for games — a normal-mode line (minimum 3×, with reserve 4× the game size; with `~`) and a blue economy-mode line (about 2×, archive deleted after unpacking), with “may not be enough…” / “not enough…” warnings (yellow/red);
 - **Favorite** star;
 - **Cover** button;
 - **Trailer** button;
@@ -353,8 +437,13 @@ When an archive is expanded, each part has its own checkbox.
 ##### 9.6 Downloading
 
 - Select an archive or individual parts.
+- Before downloading ShizMan checks free space. Normal mode is conservative: minimum 3×, with reserve 4× the game size; economy mode is about 2× because the downloaded archive is deleted after unpacking.
 - **Download selected** starts the queue.
+- **Download economically** (blue button) does the same for selected archives but in economy mode: the archive is unpacked, the downloaded archive is deleted, then the game is installed. A warning appears before starting with “Cancel” and “OK” buttons; it can be disabled with “Show economy mode warning”.
 - **Download favorites** downloads all favorites from all channels.
+- **Always use economy download** in settings → ShizGram makes “Download selected” and “Download favorites” use economy mode as well.
+- If there is not enough space, a dialog appears with **“Download and install”**, **“Download only”** (the archive is saved to `Download/ShizMan`, not queued or installed; the archive path is shown after download) or **“Cancel”**.
+- **Block downloads when space is insufficient** (Settings → ShizGram, on by default): when “Download and install” is chosen and space is tight or insufficient, a block dialog appears; it can be turned off there at your own risk. “Download only” and “Cancel” remain available.
 - All selected parts are placed in the download queue. The app downloads them in the order the system allows.
 - **Pause / Resume** stops and continues the queue.
 - **Cancel** asks for confirmation; after confirmation it stops downloads, removes unfinished files and clears the download lists.
@@ -366,6 +455,7 @@ The window shows:
 
 - summary: active downloads, completed files, total size and speed;
 - every file with status, size, percentage and speed;
+- **Split speed between archive files** — switch at the bottom left (on by default): the archive speed is split between remaining files and the ETA is recalculated; the switch applies immediately and affects display only;
 - **Clear** — clears the list; if active downloads exist, choose “Clear everything” or “Finished only”;
 - **Show active / Show all** — filters the main game list to active downloads or shows everything;
 - **Close**.
@@ -376,7 +466,8 @@ Games that are downloading are highlighted in green in the main list. The status
 
 - Archives and APK files: `Download/ShizMan/<archive>`.
 - Other files (text, media, documents): `Download/ShizMan/Other`, then they open in the default app.
-- Finished files are not deleted when the cache is cleared.
+- Finished files are not deleted when the cache is cleared. To the right of the “From cache” line a yellow rectangular hint says “Economy: archive is deleted after unpacking”.
+- After installation only the unpacked working copy is deleted, the archive stays. Enable **Delete source archive after installation** in settings → Installation, use economy mode, or delete old archives manually in ShizManager.
 
 ##### 9.9 Automatic installation
 
@@ -389,9 +480,11 @@ If auto-install is off, the archive is added to the queue and can be installed m
 
 ---
 
-#### 10. Receive from phone
+#### 10. ShizPhone Server
 
 Open the phone button in the header.
+
+![ShizPhone Server](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/37_phone_receive.png)
 
 ##### 10.1 Pairing
 
@@ -428,14 +521,34 @@ Buttons:
 
 #### 11. Settings
 
-Open the gear in the header. Settings are arranged in two columns with spoilers.
+Open the gear in the header. Settings are arranged in two columns with spoilers. The **🔍 Search** button in the settings header searches actions, names, descriptions and sections of switches and settings; tapping a result opens the needed section, scrolls to the item and highlights it.
+
+![ShizMan settings](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/08_settings_top.png)
 
 ##### 11.1 Interface
 
 - **Language** — Russian or English.
 - **Row density in ShizManager** — compact, normal or spacious.
+- **Icons per row in “Installed games”** — from 3 to 7; with 6–7 buttons on tiles are hidden.
+- **Hide buttons in the game list** — removes “Backup”, “Delete” and “Launch” buttons from list and tile views; launching still works by tapping a row or tile. Off by default.
+- **Icon pulse brightness** — brightness of the phone and ShizGram icon pulse.
+- **Time and slogan in the header** — the colour time chip between the version and “© Varset” updates automatically; tap it to open the full date, weekday, time, week and day of year and days until New Year. The slogan is shown in italics and chosen randomly at launch.
+- **Theme and accent** — choose a light/dark theme and accent colour; the dialog shows theme samples and an accent palette.
 
-##### 11.2 Phone receiving
+![Theme and accent dialog](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/09_theme_dialog.png)
+
+##### 11.1a Timer and alarm
+
+- **Run timer and alarm in the background** — off by default; when off, signals do not fire while ShizMan is closed, and a missed timer fires when you return to the app.
+- **Signal melody** — 10 calm melodies with different timbres: “Lullaby” (harmonica), “Evening” (piano), “Morning” (flute), “Stream” (music box), “Waltz” (guitar), “Quiet Lake” (bells), “Wind” (marimba), “Stars” (synth), “House by the road” (clarinet) and “Dream” (kalimba). The melody plays immediately when selected.
+- **▶ Play melody** — plays the selected melody. The signal uses the alarm stream, so it is audible even at zero notification volume.
+- **Repeat signal after** — “Do not repeat” (default), 1, 5, 10, 15 minutes or a custom value.
+- **Increase volume on each repeat** — off by default.
+- In the clock window: **Timer** with 1/5/10/15/30/60 minute presets and custom minutes and seconds, the countdown is shown in the clock chip; **Alarm** with a list, time, repeat “once / daily / weekdays / weekends”, enabling and deleting. When triggered, a window and notification appear with a **“Stop”** button.
+
+##### 11.2 ShizPhone Server
+
+![Phone receiving settings](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/12_settings_receive_phone.png)
 
 - **Stop receiving after 30 minutes without data** — saves battery when no file is being sent.
 
@@ -447,6 +560,10 @@ Open the gear in the header. Settings are arranged in two columns with spoilers.
 - **ShizGram language** — Russian or English.
 - **List density** — compact, normal or spacious.
 - **Install immediately after adding to the queue** — auto-install downloaded archives.
+- **Sound when download completes** — a soft melodic signal when all files are downloaded; on by default.
+- **Always use economy download** — “Download selected” and “Download favorites” work like “Download economically”: the archive is deleted after unpacking, then the game is installed; off by default.
+- **Show economy mode warning** — show a warning before “Download economically” that the downloaded archive will be deleted after unpacking; on by default.
+- **Block downloads when space is insufficient** — when space is low, “Download and install” shows a block dialog; on by default, turn off at your own risk.
 - **Open the game after installation** — open the installed games list at the new game.
 - **Show screenshots button (unavailable)** — reserved option; currently disabled.
 - **Scan channel comments** — search for files in comments as well.
@@ -455,7 +572,9 @@ Open the gear in the header. Settings are arranged in two columns with spoilers.
 - **Open videos in an external player** — use the system video player.
 - **Show “Link” for all games** — show the link button even for identified games.
 - **Cache** — message cache size and file cache size; **Clear messages** removes the saved channel list.
-- **Import/Export** — saves and restores ShizMan and ShizGram settings.
+- **Import/Export** — saves and restores ShizMan and ShizGram settings. A Telegram account archive is always encrypted with a password (AES-256-GCM); without a password such an export is not created.
+
+![ShizGram cache settings](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/21_settings_shizgram_cache.png)
 
 ##### 11.4 Display
 
@@ -466,29 +585,160 @@ Open the gear in the header. Settings are arranged in two columns with spoilers.
 - **Files in a separate window** — opens the file manager as a separate panel.
 - **Colour file names** — colours names by file type.
 - **File palette** — presets and per-type colours.
-- **Export settings / Import settings** — backup file `Download/ShizMan-settings.json`.
+
+![Display settings](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/10_settings_display.png)
 
 ##### 11.5 Installation
 
 - **Keep screen on during installation** — prevents the headset from sleeping.
 - **Check archive before installation** — quick archive validation.
 - **Automatically confirm game reinstall** — skips the reinstall question; data is kept.
+- **Delete source archive after installation** — after a successful install delete that game's downloaded volumes from `Download/ShizMan`; off by default.
+
+![Installation settings](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/11_settings_installation.png)
+
+##### 11.5a Log
+
+- **Save full real-time log** — immediately writes a detailed `ShizmanRT-….txt` log to Download; off by default.
+- **Action log** — records what was installed, cleaned and exported. In its window the **Save** button creates `Download/ShizMan-action-log-YYYYMMDD-HHMMSS.txt`.
+
+![Log settings](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/13_settings_log.png)
+
+![Action log dialog](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/25_action_log_dialog.png)
+
+##### 11.5b Monitoring and battery
+
+- **Memory and storage monitor** — shows free RAM and storage in the header in real time and warns when storage fills up. Header segments are coloured separately: storage green above 50%, red below 10%, otherwise yellow; battery green above 50%, red below 15%, otherwise yellow; RAM+Swap red when available RAM ≤10% or Swap ≥85%, green when RAM >20% and Swap <50%, otherwise yellow.
+- **Warn about low battery** — shows a warning when the charge reaches the selected limit; works both on battery and while charging.
+- **Low battery warning limit** — 5, 10, 15, 20, 25, 30, 40 or 50%.
+- **Background battery check** — checks the charge every 15 minutes through the system JobScheduler and sends a high-priority notification even when ShizMan is closed; does not keep ShizMan in memory. Off by default.
+- **Monitoring** — opens the full-screen monitoring window: vertical section bar, live values, profiles and profile editor, background CSV recording to `Download/ShizMan/Monitoring`, session journal and camera diagnostics. The **Memory** tab shows Swap used/free/total and swap in/out speeds (`pswpin`/`pswpout`), `MemFree`/`MemAvailable`, Cached/Buffers/SReclaimable, memory PSI (`some`/`full`) and LMKD events; where SELinux blocks PSI it shows “n/a (SELinux)”.
+- **Monitoring journal** — opens the monitoring window directly on the session journal.
+
+![Monitoring and battery settings](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/14_settings_monitoring_battery.png)
+
+![Monitoring](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/39_monitoring.png)
+
+![Monitoring profiles](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/40_monitoring_profiles.png)
+
+![Monitoring profile editor](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/41_monitoring_editor.png)
+
+![Monitoring journal](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/42_monitoring_journal.png)
+
+![Camera diagnostics](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/43_monitoring_cameras.png)
+
+##### 11.5c Game protection
+
+The **“Game protection”** section in settings collects all protection modes for marked games in one place. Games are marked in **“Installed games”** with the ☕ button and shown in the **“Protected games (N)”** list, where you can untick or remove them. All three switches apply to marked games while they are in the foreground; if all are off or the list is empty, the foreground service does not run.
+
+- **Keep marked games awake** — master wake switch. While a marked game is in the foreground, the foreground service periodically sends `KEYCODE_WAKEUP` via ADB, sets the game to the active standby bucket, exempts it from Doze and allows background activity.
+- **Memory guard** (off by default) — while a marked game is in the foreground, checks `MemFree` via ADB and when it drops below 180 MB frees memory, recording the freed amount in the action log. Three modes (“Memory guard mode”): **Soft** (default) — `am kill-all`, cached and background processes only; **Hard** — additionally `am force-stop` background user apps (like “Deep” RAM cleanup; apps start from scratch next time); **Maximum** — additionally stops a verified list of background Oculus services and system apps (store, library panel, trust-service, permissioncontroller, socialplatform, vrusb and others), plus all running background user/2D apps such as QGO and Lightning Launcher. The threshold is the same for all three modes — 180 MB; “Maximum” differs only by harder actions. The active game, ShizMan, critical system and VR processes are not affected; `force-stop` is not used for the active game. LMK is not disabled, but the guard helps avoid reaching the 73 MB threshold. It does not replace the RAM cleanup scheduler, which cleans while the headset is idle.
+- **Global cached-process limit** (off by default) — while a marked game is in the foreground, temporarily lowers the system `max_cached_processes` to 8 via `device_config` and restores the previous value after the game exits, the switch is turned off or the service stops. System-wide; behaviour may vary between firmware versions. Can be used together with “Memory guard”.
+- **Scheduled auto-backup** — the same settings as in “Backups”: automatically save copies of installed game data to the chosen folder (default `Download/ShizManBackups`), interval 6/12/24/48/72/168 hours and how many copies to keep per game. Backups are created without encryption; the folder and manual run remain in “Backups”. **“Auto-backup selected games only”** (off by default) and the **“Games for auto-backup (N)”** button let you back up only selected games instead of all installed games; selection is ticked in the installed games list.
+
+##### 11.5d Backups and auto-backup
+
+The **“Backups”** section in settings contains game backup settings:
+
+- **How many copies to keep per game** — 1, 2, 3, 5, 10 or “Keep all”.
+- **Scheduled auto-backup** — automatically save installed game data to the chosen folder (default `Download/ShizManBackups`); interval 6/12/24/48/72/168 hours.
+- **Auto-backup selected games only** and the **“Games for auto-backup (N)”** button — limit auto-backup to chosen games.
+- **Open backups** — go to the backups screen (section 7.1).
+- **Export settings / Import settings** — partial file `Download/ShizMan-settings.json`.
+- **Full backup / Restore full backup** — encrypted `*.shizbackup` file (section 7.2).
+
+![Backup settings](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/15_settings_backups.png)
 
 ##### 11.6 Updates
 
 - **Check for ShizMan updates** — automatic check of GitHub Releases.
+- **Check at most once a day** — off by default; when on, automatic startup check is skipped if less than 24 hours passed since the last successful check. Manual check always works.
 - **Check now** — manual check.
-- **Clear check cache** — removes cached update information.
+- **Clear cache** — removes cached update information.
+- **Export safety** — SMB passwords are exported only in a separate `smb_secrets_enc` block (PBKDF2-HMAC-SHA256, 600,000 iterations, AES-256-GCM); without a password only open fields are exported. A separate **Full backup** encrypts the entire archive (settings, Telegram session and API keys, catalog, GitHub sync settings, source passwords, SMB profiles and passwords) and requires a password. A ShizGram archive with the Telegram session (`td.binlog`, `db.sqlite`, API keys) is always encrypted with AES-256-GCM and is not created without a password. SMB passwords, catalog secrets and the SMB pane cache are stored encrypted on the device with an Android Keystore key and re-encrypted on restore.
 
-##### 11.7 Done
+![Update settings](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/23_settings_updates.png)
 
-**Done** is in the bottom-right corner of the settings window.
+##### 11.7 Done, Statistics, Feedback and Information
+
+The **Done** button is in the bottom-right corner of the settings window. The bottom-left corner has **Statistics**, **Feedback** and **Information**.
+
+- **Information** opens a scrollable window with headset data in colour sections: “Device” (model, serial number, firmware, Horizon OS build number, environment version), “Memory” (total, used, free, usage, RAM), “Network” (IP address, Wi-Fi signal and speed), “Date and time” (date and time, time zone, time zone offset) and “Battery” (battery level and temperature, battery degradation, controller charge). Values are highlighted green, yellow or red by state. **Copy** copies sections and lines to the clipboard, **Save** writes `ShizMan-info-<date-time>.txt` to `Download` (or the app folder without all-files access).
+- **Statistics** opens a window with the data to be sent: device model, firmware version (from `dumpsys package com.oculus.systemux`), ShizMan version and a unique random installation ID. Sending happens only via the **Send** button; **Cancel** closes the window. The file `shizman-stats-<ID>-<date-time>.json` is uploaded to Koofr cloud.
+- **Feedback** opens a window with a text field for a review, suggestion or error report and checkboxes “Send log” and “Send real-time log” (off by default). The same unique ID, ShizMan version, device model and firmware version are sent with the text; the file is called `shizman-feedback-<ID>-<date-time>.json`. “Send log” attaches the current session log `shizman-feedback-log-<ID>-<date-time>.txt`, while “Send real-time log” finds the latest `ShizmanRT-….txt` in `Download` and attaches it as `shizman-feedback-rtlog-<ID>-<date-time>.txt`; if the file is missing, ShizMan reports it and suggests enabling “Save full real-time log” in settings → Log. The unique ID links feedback to a device but contains no serial number or account data. The “Send action log” checkbox is off by default; the action log window has a **Save** button creating `Download/ShizMan-action-log-YYYYMMDD-HHMMSS.txt`.
+
+![Feedback dialog](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/26_feedback_dialog.png)
+
+![Statistics dialog](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/27_statistics_dialog.png)
+
+![Information dialog](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/28_information_dialog.png)
+
+##### 11.8 App catalog
+
+The **Catalog** button is in the header to the left of “Backups”. The catalog stores lists of Android apps for the headset and installs selected apps through the ShizMan queue.
+
+![Catalog](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/30_catalog.png)
+
+- **Categories** are shared: “VPN & proxy”, “Media”, “Utility”, “ADB utilities”. Filters at the top of the window choose visibility (all, public, private, individual), category and a specific list.
+- **Catalog view**: the button on the right of the search bar cycles **cards → tiles → 2 → 3 → 4** tiles per row (`☰ → ▦ → 2 → 3 → 4`) and remembers the choice; in tile view entries have a checkbox, name, category/list, description, update tags and an action button.
+- **Private “Quas” list** is created on first open: Android apps from Quas “Working with apps” (VPN, media, utilities, ADB utilities; Windows shortcuts are not moved).
+- **Selecting and installing**: the checkbox on the left selects an entry; “Install” or “Install (N)” downloads the APK (direct links, latest GitHub releases, HTML page parsing) to `Download/ShizMan/Catalog` and queues it for installation in ShizMan.
+- **Adding an app**: “+ Add ▾” → “Add app” opens a window with fields “App name”, “Access link”, “Type” (direct link, GitHub — latest release, APK page, Meta Store/page), “Category”, “List” and “Note”. The category and list dropdowns have “New category” and “New list” items. “Test access” checks the link without installing and shows the result.
+- **Lists**: “+ Add ▾” → “Create list” creates a private, public or individual list; “To list…” copies or moves selected entries; “Manage list…” opens export, rename and delete. “Create editing copy” creates a local copy with the “(copy)” suffix, keeping the original name and source ID in metadata; old copies are migrated automatically. Deleting a source list removes it from the catalog but keeps it in the source: an encrypted one returns as 🔒 “encrypted · password required”, and its password is removed from Android Keystore; an unencrypted one is simply hidden. Delete the whole source with the “Delete” button in the sources window — that removes all its lists and all saved passwords of that repository.
+- **Subscriptions and sources**: “Subscription” adds a public JSON catalog by URL; “List sources” lets you specify a GitHub repository (searching `*.shizlist.json`, `*.shizlist.enc` and `catalog.json`) or a cloud JSON catalog. After pressing **Find lists**, the **“Lists found”** window shows all found lists and entry counts; tick the ones you need and press **Add** — a password is requested only for ticked encrypted lists, and ticked lists appear in the catalog immediately. Unticked encrypted lists remain in the source as 🔒 “encrypted · password required” and ask for a password when imported. The “List sources” window has **Forget list passwords** to remove all saved list passwords from the device. “Refresh” updates subscriptions and sources manually (also once a day when opened). Encrypted list passwords are stored in Android Keystore; they are cleared when a list or source is deleted. Source and subscription cards have **Share** and **Copy address** buttons. Each source card has a **Lists** button showing all lists of the source (including still locked ones) with entry counts; tick any lists, **All** or **None** and press **Show in catalog** — ticked encrypted lists ask for a password and load. The selection is saved after refreshing the source; hidden lists remain in the source but are not shown in the catalog.
+- **Import and export**: “+ Add ▾” → “Import lists” offers “URL”, “Local” or **“From connected source”** (choose a source, tick the needed or all lists and press **Import**; an encrypted list asks for a password on import). If an imported list has the same name as a list already shown in the catalog, ShizMan compares entries and offers **Replace list**, **Add missing** or **Cancel**. Import saves downloaded `*.shizlist.json`, `*.shizlist.enc` or JSON catalogs as private lists. “Export” creates an individual list from selected apps and saves `*.shizlist.json` to `Download/ShizManCatalog`; with “Protect with password” (at least 4 characters, repeated) it saves `*.shizlist.enc` encrypted with AES-256-GCM. The password is not saved; when importing an encrypted file ShizMan asks for it, and the recipient needs the password separately.
+- **GitHub sync and publishing**: “List sources” → “GitHub sync” saves the repository, branch and GitHub access key in Android Keystore and uploads lists encrypted. After saving the key, the owner menu “🛠 Publish ▾” appears in the catalog header with “Replace original with copy…”, “Publish copy…”, “Sync local list…” and “Forget saved GitHub key”. For encrypted lists the publishing password is requested separately and is not saved. After deleting the key the “Publish” button hides, while source passwords remain on the device.
+- **Editable copies and originals**: “Replace original with copy…” updates the original on GitHub from the edited copy, keeping the original path; “Publish copy…” writes the copy as a new or separate file. If the original path is not saved, choose “Add copy”.
+
+![Catalog add menu](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/31_catalog_add_menu.png)
+
+![Catalog VPN list](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/32_catalog_vpn.png)
+
+![Catalog settings](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/22_settings_catalog.png)
+
+##### 11.9 Service: RAM, Double Tap, Fidelity CAS and Launch tracer
+
+The **Service** section in settings contains tools that work through a connected ADB shell without root.
+
+![Service settings](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/24_settings_service.png)
+
+- **Clean RAM** — shows free and total memory and two cleanup modes. **Gentle** finishes only background and cached processes of user apps (`am kill`). **Deep** additionally stops background user apps (`am force-stop`); they start from scratch next time. System and VR processes (`com.oculus.*`, `com.meta.*`, `com.facebook.*`, `com.android.*`), persistent services, ShizMan and the active app are protected. After cleanup it shows the number of closed apps, freed and free memory. Android may restart background apps, and battery use may rise slightly.
+- **Double Tap** — double-tap sensor status (`cmd sensorservice get-uid-state com.oculus.vrshell`), **Enable** and **Disable** buttons. Disabling lasts until the headset is rebooted.
+- **Fidelity CAS** — sharpening filter status: `layerFilter` (4 — CAS, 3 — Meta Quest Super Resolution, 0/empty — off), `autofilter` and firmware version `ro.vros.build.version`. **Enable** sets `layerFilter 4` and `autofilter 1` for firmware below 207 or `4` for 207 and newer; **Disable** sets `layerFilter 0` and empty `autofilter`. CAS replaces Super Resolution; debug properties may reset after a reboot.
+- **Launch tracer** — opens a separate window: choose an installed app (VR/2D/Sys tabs, search), the **Auto launch** or **Manual launch** mode and press **Start trace**. ShizMan launches the game, collects logs and shows a report with a verdict; the report can be copied, saved or sent. The trace helps understand why a game does not start.
+- **Keep Wi-Fi debugging on** — on by default. ShizMan checks `adb_wifi_enabled` at startup, periodically through JobScheduler (interval **15, 30, 60, 180 or 360 minutes**) and before every ADB action (connection, port search, installation, file manager, Storage, etc.); if debugging is off, it turns it on again. Requires `WRITE_SECURE_SETTINGS`.
+- **Auto-confirm Wi-Fi debugging** — on by default. When debugging is enabled, ShizMan presses “Always allow on this network” in the system dialog itself and then disables the temporarily enabled accessibility service.
+- **Stale port protection**: the saved port and mDNS responses are checked against an actually listening localhost port; stale entries (for example after adbd restarts with a different port) are skipped, and auto-connection finds the current port.
+
+![Launch tracer](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/47_launch_tracer.png)
+
+##### 11.10 Storage
+
+The **Storage** button in Settings → “Memory and storage” opens a separate window: “used / total / free” summary and a colour bar, categories (Download archives and files, ShizGram downloads, backups, game folders, media and screenshots, Android/data|obb|media, apps, QGL and others), folder navigation, search, sorting, the view toggle ☰ → ▦ → 2 → 3 → 4, media preview with ‹/› arrows, actions “Open”, “Send”, “Copy”, “Move”, “Delete” and the **🧹 Smart cleanup** button. Deletion is performed only after a warning with the exact list of paths and size. The “Games status” window has VR / 2D / Sys tabs.
+
+![Memory and storage settings](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/48_settings_memory_storage.png)
+
+![Storage](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/44_storage.png)
+
+![Storage archives](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/45_storage_archives.png)
+
+![Storage selection](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/46_storage_selection.png)
+
+##### 11.11 SMB connections
+
+The **“SMB connections”** section stores saved Windows network folders: name, address `\\IP\Share`, user, password and domain. **New connection** adds a profile; **Save password** avoids typing it every time. Profiles are available in the file manager and when saving backups to a PC. Passwords are stored encrypted.
+
+![SMB settings](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/19_settings_smb.png)
+
+![New SMB connection](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/20_smb_new_connection.png)
 
 ---
 
 #### 12. Help
 
 The **?** button opens help.
+
+![ShizMan help](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/07_help.png)
 
 - ShizMan help contains a table of contents and sections for every major screen.
 - **ShizGram help** opens from the ShizMan help and from ShizGram.
@@ -504,7 +754,12 @@ The **?** button opens help.
 | `Download/ShizMan/<archive>` | Downloaded archives and APK files ready for installation. |
 | `Download/ShizMan/Other` | Downloaded text, media, documents and other non-installable files. |
 | `Download/ShizManInbox` | Files received from the phone. |
-| `Download/ShizMan-settings.json` | Exported settings. |
+| `Download/ShizManBackups/<package>/<date>/` | Game-data backups (section 7.1). |
+| `Download/ShizManBackups/ShizMan-full-<date-time>.shizbackup` | Full encrypted backup: settings, Telegram session and API keys, catalog, GitHub sync settings, catalog list passwords and SMB connections. |
+| `Download/ShizMan-settings.json` | Partial export of settings and SMB connections (without Telegram, catalog and GitHub sync settings). |
+| `Download/ShizManCatalog` | Exported catalog lists `*.shizlist.json` and encrypted `*.shizlist.enc`. |
+| `Download/ShizMan/Monitoring` | Background monitoring CSV recordings. |
+| `Download/ShizMan-action-log-<date-time>.txt` | Action log saved from its window. |
 
 Completed archives are not removed when the ShizGram cache is cleared.
 
@@ -533,6 +788,12 @@ Unfinished files are removed. If any entries remain in the window, press **Clear
 **I signed out of Telegram.**
 Downloaded files and the install queue stay. Sign in again in ShizGram.
 
+**The game does not see the restored saves.**
+Launch the game, save, close it, restore the backup and launch the game again — some games read saves only at startup.
+
+**Where are game backups stored?**
+In `Download/ShizManBackups/<package>/<date>/`; a full settings backup is stored there too as a `*.shizbackup` file. Backups can be saved to a USB drive, an SMB folder or a PC (section 7.1).
+
 ---
 
 #### 15. First-time setup and connection scenarios
@@ -547,7 +808,7 @@ This section is for the situations where the automatic setup does not work the f
 
 ##### 15.2 Scenario 1 — normal automatic setup
 
-Use this when the headset has never been paired and everything is available.
+Use this when the headset has never been paired and everything is available. The easiest way is to press **Connection wizard** in the “Where to start” card — it walks through these steps and shows what is left to do.
 
 1. Enable developer mode for the headset in the **Meta Horizon** app:
    - open the app menu;
@@ -642,6 +903,7 @@ If there is no Build number, or tapping does not work:
 
 If the option is missing or greyed:
 
+- in ShizMan open **Settings → Service** and make sure **Keep Wi-Fi debugging on** and **Auto-confirm Wi-Fi debugging** are enabled: ShizMan checks `adb_wifi_enabled` at startup, on a timer (15/30/60/180/360 minutes) and before ADB actions, and skips stale saved and mDNS ports;
 - turn **Developer mode** off and on again in the Meta Horizon app;
 - reboot the headset;
 - update the headset system;
@@ -724,7 +986,7 @@ A computer is only needed for the advanced fallback when wireless debugging is u
 6. Pair ShizMan with the headset again (automatic or manual).
 7. If you use ShizPhone, open **Receive from phone**, create a **New code** and pair the phone again.
 
-Old settings and saves remain on the phone/headset only if they were not erased by the reset. Export ShizMan settings before resetting if you want to restore them later.
+Old settings and saves remain on the headset only if they were not erased by the reset. Before resetting, create **Settings → Backups → Full backup** and copy the `*.shizbackup` file off the headset (to a PC, cloud or USB drive). After reset and initial setup install ShizMan, grant file access, return the backup file to `Download/ShizManBackups`, open **Settings → Backups → Restore full backup**, enter the backup password and press **Reload** after restore. This restores settings, the Telegram account and API keys, catalog lists and sources, GitHub sync settings, source passwords and SMB connections; the partial `ShizMan-settings.json` export cannot restore Telegram, catalog and GitHub sync settings.
 
 ##### 15.11 Scenario 10 — “Open” does not open Android settings
 
@@ -765,7 +1027,7 @@ If all five points are true, you can install games.
 
 #### 16. Version
 
-Current version: **1.5.1**.
+The current ShizMan version is shown in the main screen header and in settings → Updates; new versions are published in GitHub Releases.
 
 ---
 
