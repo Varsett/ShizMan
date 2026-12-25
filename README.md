@@ -83,7 +83,7 @@ It works with multi-volume archives, APK files, split APKs and game folders, pre
 - Backups are grouped by game: the latest copy is on the card, older copies open under a spoiler.
 - Restore with the correct order, extract `data.ab` to files, or delete old copies.
 - Choose how many copies to keep per game or keep all of them.
-- Schedule automatic backups at 6/12/24/48/72/168-hour intervals, for all installed games or only selected games.
+- Schedule automatic backups at 15/30-minute, 1/2/6/12/24-hour, 3-day or 7-day intervals — also in the background while ShizMan is closed — for all installed games or only selected games.
 - Save the backup folder to a USB drive, an SMB network folder or a PC.
 - Protect a backup with a password and view encrypted and protected copies safely.
 - **Full backup** creates one password-protected `*.shizbackup` file with ShizMan settings, ShizGram settings, the Telegram account, catalog lists and sources, SMB connections and other app data; restore it after a factory reset or on a new headset.
