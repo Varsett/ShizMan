@@ -409,7 +409,7 @@ ShizGram is the built-in Telegram download panel. It downloads archives and send
 
 ##### 9.4 Search, filters and categories
 
-- **Search** filters archives and parts by name.
+- **Search** filters archives and parts by name across all categories at once, regardless of the selected filter; found cards show a category badge. With an empty search, the list is filtered by the selected category.
 - **Category** dropdown filters by Games, Video, Photos, Audio, Archives, Documents, Programs, Other or Favorites.
 - **Sort** dropdown sorts by size, name, part count, date or duplicates.
 - The arrow next to the sort list switches ascending/descending order.

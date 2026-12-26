@@ -35,7 +35,7 @@ It works with multi-volume archives, APK files, split APKs and game folders, pre
 - Scan a channel or scan without a limit; comments can be scanned too.
 - The saved channel list is shown immediately when ShizGram opens, without waiting for a new scan.
 - The **Cache** window shows what is stored for the channel and lets you clear it.
-- Search, category filters, sorting and a “selected only” mode.
+- Search across all categories at once (found cards show a category badge), category filters, sorting and a “selected only” mode.
 - Archive cards with cover, trailer, description, game information, favorite star and game linking.
 - Select a whole archive or individual parts.
 - Download selected archives or all favorites, with a download queue, per-file progress, speed, ETA, pause, resume and cancel.
