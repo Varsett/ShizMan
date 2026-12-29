@@ -23,7 +23,7 @@ It works with multi-volume archives, APK files, split APKs and game folders, pre
 - Full archive check: reads the archive and verifies its contents when a deeper check is needed.
 - Install one game or a whole queue of games, with the current game highlighted.
 - Skip only the current game or cancel the entire installation; cancelling stops the progress bar immediately, removes temporary files and leaves the game unchanged.
-- Large single APKs from Download and VRP folders install quickly (a 715 MB APK takes about 6–7 seconds on Quest 3 instead of almost two minutes).
+- Large single APK files install quickly: a 715 MB APK takes about 6–7 seconds on Quest 3 instead of almost two minutes.
 - Automatically confirm reinstallation while keeping game data.
 - Optionally delete downloaded source archives after a successful installation.
 - Keep the screen awake during long installations.

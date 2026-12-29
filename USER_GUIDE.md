@@ -779,7 +779,7 @@ Use **Link** and choose the game from the list. Identification uses the archive 
 Run **Quick archive check**; if it reports a missing part, add the missing volume. If extraction reports CRC or data errors, download the archive again.
 
 **A large APK installs slowly or Cancel does not stop the progress bar.**
-Update to 1.7.6: large single APKs from Download and VRP now install quickly and Cancel freezes the progress bar immediately, removes temporary files and abandons the install session.
+Update to 1.7.6: large single APK files now install quickly and Cancel freezes the progress bar immediately, removes temporary files and abandons the install session.
 
 **The headset is not connected.**
 Open “Connection” and press “Connect to headset”, or tap the “Not connected” status.
