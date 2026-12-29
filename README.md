@@ -22,7 +22,8 @@ It works with multi-volume archives, APK files, split APKs and game folders, pre
 - Quick archive check: finds missing volumes, wrong names, wrong sizes and broken numbering.
 - Full archive check: reads the archive and verifies its contents when a deeper check is needed.
 - Install one game or a whole queue of games, with the current game highlighted.
-- Skip only the current game or cancel the entire installation.
+- Skip only the current game or cancel the entire installation; cancelling stops the progress bar immediately, removes temporary files and leaves the game unchanged.
+- Large single APKs from Download and VRP folders install quickly (a 715 MB APK takes about 6–7 seconds on Quest 3 instead of almost two minutes).
 - Automatically confirm reinstallation while keeping game data.
 - Optionally delete downloaded source archives after a successful installation.
 - Keep the screen awake during long installations.
@@ -72,10 +73,20 @@ It works with multi-volume archives, APK files, split APKs and game folders, pre
 
 - Separate **Games** (VR) and **Apps** (2D) tabs.
 - Grid/tile and list views, search by game name or package, launch any installed game.
+- Up to 8 game buttons in two rows of four: Launch, ☕ Game protection, Backup, Delete, Extract, Properties, To QGL and Alternative launch option; window settings choose the tap action and which buttons to show.
+- **Tablet mode** button in the header: ON shows tiles only, OFF returns the normal view; the choice is remembered. The **🗄️ Storage** button and other header buttons stay visible by default.
 - A Back button returns to ShizMan; the newly installed game can be highlighted automatically.
 - Mark games as protected with ☕ and manage them in the **Protected games** list.
 - Protection modes while a marked game is in the foreground: keep the headset awake, memory guard (soft, hard or maximum) and a temporary global cached-process limit.
 - The **Games status** window shows installed games with versions and update information on VR / 2D / Sys tabs.
+
+### Connection, Wi-Fi and background
+
+- **Keep Wi-Fi debugging on**: checks Wi-Fi debugging on launch and periodically (15–360 minutes) and re-enables it when needed.
+- **Auto-confirm Wi-Fi debugging**: automatically presses “Always allow on this network” and restores Wi-Fi debugging after a headset reboot.
+- **Keep Wi-Fi on during sleep**: Always, Only while charging, or System default; the always-on mode keeps Wi-Fi and CPU active with a permanent notification and prevents deep sleep from dropping the connection.
+- Network-aware ADB watchdog: resets a stale ADB connection when the network is lost and restores debugging and connection when the network returns.
+- **Open ShizMan at boot**: optional switch in Settings → Service with a 0–120 s launch delay and a warning about other auto-starting apps.
 
 ### Game backups
 
@@ -92,7 +103,7 @@ It works with multi-volume archives, APK files, split APKs and game folders, pre
 ### App catalog
 
 - Shared categories, private/public/individual lists, search and several view modes.
-- Built-in private “Quas” list with Android apps from the Quas collection.
+- Four built-in lists: **Apps**, **ADB**, **VPN** and **Media** (60 entries in total); old Quas-list installations are migrated automatically while custom list titles are kept.
 - Add apps by direct link, latest GitHub release, APK page or Meta Store page; test access before saving.
 - Install selected apps through the ShizMan queue; downloaded APKs go to `Download/ShizMan/Catalog`.
 - Add list subscriptions and GitHub or cloud list sources; find, preview and import lists.
@@ -104,7 +115,8 @@ It works with multi-volume archives, APK files, split APKs and game folders, pre
 - Live memory, storage and battery monitor in the header.
 - Low-battery warnings with a configurable limit and optional background checks every 15 minutes.
 - Full-screen monitoring window: profiles, profile editor, background CSV recording, session journal and camera diagnostics.
-- **Storage** window: used/total/free summary, categories, folder navigation, search, sorting, view toggle, media preview and **Smart cleanup** with a safe confirmation.
+- **Storage** window (opened by **🗄️** in Installed games): used/total/free summary, categories, folder navigation, compact header with half-width search, bulk actions, **Cleanup**, media preview and safe confirmation before deletion.
+- **Storage → Apps and data**: per-app Launch, Properties, Stop, Clear cache, Clear data and Delete actions; Stop is available only for running apps and asks for an extra red confirmation for system apps and ShizMan.
 - **Launch tracer**: trace an app launch, collect logs and get a verdict report that can be copied, saved or sent.
 - Action log and optional real-time log.
 - Statistics, feedback and headset information windows.

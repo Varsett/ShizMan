@@ -253,12 +253,14 @@ Open the gamepad button in the header.
 
 ![Installed games](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/35_installed_games.png)
 
-- The screen shows installed games and apps: the **Games** (VR) and **Apps** (2D) tabs.
+- The screen shows installed games and apps: the **Games** (VR) and **Apps** (2D) tabs; 2D apps and launchers are classified under Apps.
 - VR apps are detected by VR/INFO launch categories, the `android.hardware.vr.headtracking` feature and Oculus/Samsung metadata; system packages and service packages `com.oculus.*`, `com.meta.*`, `com.facebook.*` are not shown in these tabs.
 
 ![Installed apps](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/36_installed_apps.png)
 
-- Use the toggle in the top-right corner to switch between **tiles** and **list**.
+- Header buttons stay visible by default: **Tablet mode**, **Refresh**, **🗄️ Storage**, **Window settings** and the **tiles/list** toggle.
+- **Tablet mode** turns the window into tiles-only mode; turning it off returns tabs, search, sorting, names, checkboxes and game buttons. The choice is remembered.
+- Up to **8 game buttons** in two rows of four: **Launch**, ☕ **Game protection**, **Backup**, **Delete**, **Extract**, **Properties**, **To QGL** and **Alternative launch option**. **Window settings** choose tiles per row, the tap action and which buttons to show; in the list the game name, size and package are always shown.
 - **Search** filters games by name or package.
 - Tap a tile (icon) to launch a game; the **Launch** button does the same.
 - **Game protection** — the ☕ button on a tile and in a list row marks a game as protected. The **“Protected games (N)”** list and all three switches — **“Keep marked games awake”**, **“Memory guard”** and **“Global cached-process limit”** — are in **Settings → “Game protection”**. While a marked game is on screen, the enabled modes work: waking the headset via ADB, watching free RAM and temporarily lowering the cached-process limit. Keeping a headset awake uses more battery, so use it on a charger when possible.
@@ -681,7 +683,7 @@ The **Catalog** button is in the header to the left of “Backups”. The catalo
 
 - **Categories** are shared: “VPN & proxy”, “Media”, “Utility”, “ADB utilities”. Filters at the top of the window choose visibility (all, public, private, individual), category and a specific list.
 - **Catalog view**: the button on the right of the search bar cycles **cards → tiles → 2 → 3 → 4** tiles per row (`☰ → ▦ → 2 → 3 → 4`) and remembers the choice; in tile view entries have a checkbox, name, category/list, description, update tags and an action button.
-- **Private “Quas” list** is created on first open: Android apps from Quas “Working with apps” (VPN, media, utilities, ADB utilities; Windows shortcuts are not moved).
+- **Four built-in lists**: **Apps**, **ADB**, **VPN** and **Media** (60 entries in total). Old Quas-list installations are migrated automatically; custom list titles are kept.
 - **Selecting and installing**: the checkbox on the left selects an entry; “Install” or “Install (N)” downloads the APK (direct links, latest GitHub releases, HTML page parsing) to `Download/ShizMan/Catalog` and queues it for installation in ShizMan.
 - **Adding an app**: “+ Add ▾” → “Add app” opens a window with fields “App name”, “Access link”, “Type” (direct link, GitHub — latest release, APK page, Meta Store/page), “Category”, “List” and “Note”. The category and list dropdowns have “New category” and “New list” items. “Test access” checks the link without installing and shows the result.
 - **Lists**: “+ Add ▾” → “Create list” creates a private, public or individual list; “To list…” copies or moves selected entries; “Manage list…” opens export, rename and delete. “Create editing copy” creates a local copy with the “(copy)” suffix, keeping the original name and source ID in metadata; old copies are migrated automatically. Deleting a source list removes it from the catalog but keeps it in the source: an encrypted one returns as 🔒 “encrypted · password required”, and its password is removed from Android Keystore; an unencrypted one is simply hidden. Delete the whole source with the “Delete” button in the sources window — that removes all its lists and all saved passwords of that repository.
@@ -696,9 +698,9 @@ The **Catalog** button is in the header to the left of “Backups”. The catalo
 
 ![Catalog settings](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/22_settings_catalog.png)
 
-##### 11.9 Service: RAM, Double Tap, Fidelity CAS and Launch tracer
+##### 11.9 Service: RAM, Wi-Fi debugging, autostart and Launch tracer
 
-The **Service** section in settings contains tools that work through a connected ADB shell without root.
+The **Service** section in settings contains tools that work through a connected ADB shell without root. **Double Tap** and **Fidelity CAS** are in **Settings → Display**.
 
 ![Service settings](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/24_settings_service.png)
 
@@ -707,14 +709,17 @@ The **Service** section in settings contains tools that work through a connected
 - **Fidelity CAS** — sharpening filter status: `layerFilter` (4 — CAS, 3 — Meta Quest Super Resolution, 0/empty — off), `autofilter` and firmware version `ro.vros.build.version`. **Enable** sets `layerFilter 4` and `autofilter 1` for firmware below 207 or `4` for 207 and newer; **Disable** sets `layerFilter 0` and empty `autofilter`. CAS replaces Super Resolution; debug properties may reset after a reboot.
 - **Launch tracer** — opens a separate window: choose an installed app (VR/2D/Sys tabs, search), the **Auto launch** or **Manual launch** mode and press **Start trace**. ShizMan launches the game, collects logs and shows a report with a verdict; the report can be copied, saved or sent. The trace helps understand why a game does not start.
 - **Keep Wi-Fi debugging on** — on by default. ShizMan checks `adb_wifi_enabled` at startup, periodically through JobScheduler (interval **15, 30, 60, 180 or 360 minutes**) and before every ADB action (connection, port search, installation, file manager, Storage, etc.); if debugging is off, it turns it on again. Requires `WRITE_SECURE_SETTINGS`.
-- **Auto-confirm Wi-Fi debugging** — on by default. When debugging is enabled, ShizMan presses “Always allow on this network” in the system dialog itself and then disables the temporarily enabled accessibility service.
+- **Auto-confirm Wi-Fi debugging** — on by default. When debugging is enabled, ShizMan presses “Always allow on this network” in the system dialog itself and keeps the accessibility service active while the switch is on; Wi-Fi debugging is restored after a headset reboot.
+- **Open ShizMan at boot** — off by default. Opens ShizMan after the headset boots; the launch delay is set from 0 to 120 s (default 8 s). If other apps also start at boot, ShizMan shows a warning and asks whether to enable it anyway.
+- **Keep Wi-Fi on during sleep** — in **Settings → Monitoring and battery**: **Always** keeps Wi-Fi and CPU active with a permanent notification and prevents deep sleep from dropping the connection; **Only while charging** works only while plugged in; **System default** does not change the headset setting.
+- **Network-aware watchdog** — when the network is lost, ShizMan resets the stale ADB connection; when the network returns, it wakes the watchdog and restores Wi-Fi debugging and the connection.
 - **Stale port protection**: the saved port and mDNS responses are checked against an actually listening localhost port; stale entries (for example after adbd restarts with a different port) are skipped, and auto-connection finds the current port.
 
 ![Launch tracer](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/47_launch_tracer.png)
 
 ##### 11.10 Storage
 
-The **Storage** button in Settings → “Memory and storage” opens a separate window: “used / total / free” summary and a colour bar, categories (Download archives and files, ShizGram downloads, backups, game folders, media and screenshots, Android/data|obb|media, apps, QGL and others), folder navigation, search, sorting, the view toggle ☰ → ▦ → 2 → 3 → 4, media preview with ‹/› arrows, actions “Open”, “Send”, “Copy”, “Move”, “Delete” and the **🧹 Smart cleanup** button. Deletion is performed only after a warning with the exact list of paths and size. The “Games status” window has VR / 2D / Sys tabs.
+The **🗄️ Storage** button in the **Installed games** header opens a separate window: “used / total / free” summary and a colour bar, categories (Download archives and files, ShizGram downloads, backups, game folders, media and screenshots, Android/data|obb|media, apps, QGL and others), folder navigation, compact header with half-width search and section title, bulk actions (Selected: N, **All / Deselect**, Clear cache, Clear data, Delete), **Cleanup** and sort direction beside the view toggle, media preview with ‹/› arrows, and file actions “Open”, “Send”, “Copy”, “Move”, “Delete”. Deletion is performed only after a warning with the exact list of paths and size. In **Apps and data** each app has icon actions: ▶ Launch, ℹ Properties, ⏹ Stop, 🧹 Clear cache, 🧼 Clear data, 🗑 Delete; Stop works only for running apps (including system apps and ShizMan) and asks for an extra red confirmation for system apps and ShizMan. The “Games status” window has VR / 2D / Sys tabs.
 
 ![Memory and storage settings](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/48_settings_memory_storage.png)
 
@@ -740,7 +745,7 @@ The **?** button opens help.
 
 ![ShizMan help](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/07_help.png)
 
-- ShizMan help contains a table of contents and sections for every major screen.
+- ShizMan help contains a table of contents and sections for every major screen, plus a search field with highlighting, a match counter and ◀/▶ navigation.
 - **ShizGram help** opens from the ShizMan help and from ShizGram.
 - The guide describes buttons, lists, settings and common problems.
 - Important names are highlighted.
@@ -772,6 +777,9 @@ Use **Link** and choose the game from the list. Identification uses the archive 
 
 **The archive is not installing.**
 Run **Quick archive check**; if it reports a missing part, add the missing volume. If extraction reports CRC or data errors, download the archive again.
+
+**A large APK installs slowly or Cancel does not stop the progress bar.**
+Update to 1.7.6: large single APKs from Download and VRP now install quickly and Cancel freezes the progress bar immediately, removes temporary files and abandons the install session.
 
 **The headset is not connected.**
 Open “Connection” and press “Connect to headset”, or tap the “Not connected” status.
