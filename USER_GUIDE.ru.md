@@ -9,7 +9,7 @@
 - [Мастер подключения — автоматическая настройка со спецвозможностями](https://cdn.jsdelivr.net/gh/Varsett/pictures@87421e3b989b08b30698e4edf7ca373ab409fa79/ShizMan/RU/video_06_master_auto_accessibility_on.mp4)
 - [Мастер подключения — ограниченные спецвозможности и «Разрешить доступ к настройкам»](https://cdn.jsdelivr.net/gh/Varsett/pictures@87421e3b989b08b30698e4edf7ca373ab409fa79/ShizMan/RU/video_07_master_accessibility_restricted.mp4)
 - [Мастер подключения — ручное сопряжение без спецвозможностей](https://cdn.jsdelivr.net/gh/Varsett/pictures@87421e3b989b08b30698e4edf7ca373ab409fa79/ShizMan/RU/video_08_master_manual_no_accessibility.mp4)
-- [ShizGram — вход в Telegram, выбор канала, сканирование и игры](https://cdn.jsdelivr.net/gh/Varsett/pictures@8e2cfdf82ad2308c996a38d6848d8e29aac32bc2/ShizMan/RU/video_09_shizgram_login_channel_games.mp4)
+- [ShizGram — вход в Telegram, выбор канала, сканирование и игры](https://cdn.jsdelivr.net/gh/Varsett/pictures@22d38f64fedb6381ef761acb88685e63ae63891a/ShizMan/RU/video_09_shizgram_login_channel_games.mp4)
 
 ---
 
