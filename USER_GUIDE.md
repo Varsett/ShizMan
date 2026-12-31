@@ -258,6 +258,10 @@ Open the gamepad button in the header.
 
 ![Installed apps](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/36_installed_apps.png)
 
+![Installed games list](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/49_installed_games_list.png)
+
+![Window settings](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/50_installed_games_settings.png)
+
 - Header buttons stay visible by default: **Tablet mode**, **Refresh**, **🗄️ Storage**, **Window settings** and the **tiles/list** toggle.
 - **Tablet mode** turns the window into tiles-only mode; turning it off returns tabs, search, sorting, names, checkboxes and game buttons. The choice is remembered.
 - Up to **8 game buttons** in two rows of four: **Launch**, ☕ **Game protection**, **Backup**, **Delete**, **Extract**, **Properties**, **To QGL** and **Alternative launch option**. **Window settings** choose tiles per row, the tap action and which buttons to show; in the list the game name, size and package are always shown.
@@ -728,6 +732,8 @@ The **🗄️ Storage** button in the **Installed games** header opens a separat
 ![Storage archives](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/45_storage_archives.png)
 
 ![Storage selection](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/46_storage_selection.png)
+
+![Apps and data in Storage](https://raw.githubusercontent.com/Varsett/pictures/main/ShizMan/EN/52_storage_apps.png)
 
 ##### 11.11 SMB connections
 
